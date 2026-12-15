@@ -1,0 +1,45 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void add_if_prime(int value, vector<int> &found_primes) {
+    if (value < 2) return;
+    for (int test_div = 2; test_div * test_div <= value; test_div++) {
+        if (value % test_div == 0) return;
+    }
+    found_primes.push_back(value);
+}
+
+bool has_two_prime_factors(int number, const vector<int> &found_primes) {
+    if (number < 2) return false;
+    int distinct_prime_count = 0;
+    for (int prime : found_primes) {
+        if (number % prime == 0) {
+            if (distinct_prime_count < 2) distinct_prime_count++;
+            else return false;
+        }
+    }
+    return distinct_prime_count == 2;
+}
+
+int count_almost_primes_up_to(int max_number, const vector<int> &found_primes) {
+    int almost_prime_count = 0;
+    for (int num = 1; num <= max_number; num++) {
+        if (has_two_prime_factors(num, found_primes)) almost_prime_count++;
+    }
+    return almost_prime_count;
+}
+
+int main() {
+    int max_number;
+    cin >> max_number;
+
+    vector<int> found_primes;
+    for (int num = 2; num <= max_number; num++) {
+        add_if_prime(num, found_primes);
+    }
+
+    cout << count_almost_primes_up_to(max_number, found_primes) << endl;
+
+    return 0;
+}
