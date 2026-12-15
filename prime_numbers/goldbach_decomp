@@ -1,0 +1,44 @@
+#include <iostream>
+#include <utility>
+using namespace std;
+
+bool is_prime(int number) {
+    if (number < 2) return false;
+    for (int divisor = 2; divisor * divisor <= number; divisor++) {
+        if (number % divisor == 0) return false;
+    }
+    return true;
+}
+
+pair<int, int> find_goldbach_pair(int even_number) {
+    if (even_number < 4) return {-1, -1};
+
+    for (int first_prime = 2; first_prime <= even_number / 2; first_prime++) {
+        int second_prime = even_number - first_prime;
+        if (is_prime(first_prime) && is_prime(second_prime)) {
+            return {first_prime, second_prime};
+        }
+    }
+
+    return {-1, -1};
+}
+
+int main() {
+    int num_test_cases;
+    cin >> num_test_cases;
+
+    for (int case_index = 0; case_index < num_test_cases; case_index++) {
+        int even_number;
+        cin >> even_number;
+
+        pair<int, int> prime_pair = find_goldbach_pair(even_number);
+        if (prime_pair.first == -1) {
+            cout << "--" << '\n';
+            continue;
+        }
+
+        cout << even_number << " = " << prime_pair.first << " + " << prime_pair.second << '\n';
+    }
+
+    return 0;
+}
